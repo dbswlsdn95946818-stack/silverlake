@@ -1,6 +1,14 @@
 {
   "version": "1.1.0",
-  "updated": "2026-12-02T19:06:13",
+  "updated": "2026-12-02T19:35:32",
+  "site": {
+    "title": "SILVER LAKE · music by silvrki",
+    "description": {
+      "en": "Ambient music, films and community by silvrki.",
+      "ko": "silvrki의 앰비언트 음악·영상·커뮤니티"
+    },
+    "shareImage": "assets/og.jpg"
+  },
   "profile": {
     "name": "SILVER LAKE",
     "artist": "silvrki",
@@ -9,6 +17,20 @@
       "en": "wide spaces, cold light, slow sound",
       "ko": "넓은 공간, 차가운 빛, 느린 소리"
     }
+  },
+  "footer": {
+    "en": "© SILVER LAKE · music by silvrki",
+    "ko": "© SILVER LAKE · 음악 silvrki"
+  },
+  "theme": {
+    "bg": "#060807",
+    "accent": "#3fe0a8",
+    "text": "#d6dedb",
+    "bgImage": "",
+    "glow": true
+  },
+  "analytics": {
+    "goatcounter": ""
   },
   "featured": [
     {
@@ -70,9 +92,5 @@
         }
       ]
     }
-  ],
-  "footer": {
-    "en": "© SILVER LAKE · music by silvrki",
-    "ko": "© SILVER LAKE · 음악 silvrki"
-  }
+  ]
 }
