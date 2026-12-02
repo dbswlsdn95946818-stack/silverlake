@@ -7,6 +7,7 @@
   --silver: #d6dedb;
   --silver-dim: #8e9895;
   --emerald: #3fe0a8;
+  --em-rgb: 63, 224, 168;
   --emerald-deep: #0b6b4f;
   --radius: 18px;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -26,10 +27,15 @@ body {
 }
 
 /* slow drifting lake glow */
+body.has-bg-image {
+  background-image: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.82)), var(--bg-image);
+  background-size: cover; background-position: center; background-attachment: fixed;
+}
+body.no-glow .lake { display: none; }
 .lake {
   position: fixed; inset: -20% -40% auto; height: 90vh;
   background:
-    radial-gradient(40% 35% at 30% 40%, rgba(63, 224, 168, .16), transparent 70%),
+    radial-gradient(40% 35% at 30% 40%, rgba(var(--em-rgb), .16), transparent 70%),
     radial-gradient(35% 30% at 70% 30%, rgba(170, 186, 181, .10), transparent 70%),
     radial-gradient(60% 40% at 50% 90%, rgba(11, 107, 79, .18), transparent 70%);
   filter: blur(20px);
@@ -58,7 +64,7 @@ body {
 
 /* hero */
 .hero { text-align: center; padding: 18px 0 28px; }
-.mark { width: 72px; height: 72px; border-radius: 50%; display: block; margin: 0 auto 18px; box-shadow: 0 0 40px rgba(63, 224, 168, .14); }
+.mark { width: 72px; height: 72px; border-radius: 50%; display: block; margin: 0 auto 18px; box-shadow: 0 0 40px rgba(var(--em-rgb), .14); }
 .name {
   margin: 0; font-weight: 300; font-size: 26px; letter-spacing: .42em; text-indent: .42em;
   background: linear-gradient(180deg, #f4f6f5 0%, #aab4b1 60%, #6d7774 100%);
@@ -89,13 +95,13 @@ html[lang="ko"] .artist::before { content: "음악 "; }
 .card .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .card .art.gen {
   background:
-    radial-gradient(70% 90% at 20% 100%, rgba(63, 224, 168, .35), transparent 60%),
+    radial-gradient(70% 90% at 20% 100%, rgba(var(--em-rgb), .35), transparent 60%),
     radial-gradient(60% 70% at 90% 10%, rgba(214, 222, 219, .18), transparent 60%),
     linear-gradient(160deg, #101614, #050706);
 }
 .card[data-type="video"] .art.gen {
   background:
-    radial-gradient(60% 80% at 80% 100%, rgba(63, 224, 168, .28), transparent 60%),
+    radial-gradient(60% 80% at 80% 100%, rgba(var(--em-rgb), .28), transparent 60%),
     radial-gradient(50% 60% at 10% 0%, rgba(214, 222, 219, .16), transparent 60%),
     linear-gradient(200deg, #0e1312, #040605);
 }
@@ -129,12 +135,12 @@ html[lang="ko"] .artist::before { content: "음악 "; }
 .btn .arrow { width: 14px; height: 14px; color: var(--silver-dim); opacity: .6; transition: transform .25s var(--ease), opacity .25s; }
 
 @media (hover: hover) {
-  .btn:hover, .card:hover { border-color: rgba(63, 224, 168, .55); box-shadow: 0 0 0 1px rgba(63, 224, 168, .12), 0 10px 40px -12px rgba(63, 224, 168, .35); }
+  .btn:hover, .card:hover { border-color: rgba(var(--em-rgb), .55); box-shadow: 0 0 0 1px rgba(var(--em-rgb), .12), 0 10px 40px -12px rgba(var(--em-rgb), .35); }
   .btn:hover .ic { color: var(--emerald); }
   .btn:hover .arrow { transform: translateX(3px); opacity: 1; }
   .card:hover { transform: translateY(-2px); }
 }
-.btn:active, .card:active { transform: scale(.98); border-color: rgba(63, 224, 168, .6); }
+.btn:active, .card:active { transform: scale(.98); border-color: rgba(var(--em-rgb), .6); }
 .btn:focus-visible, .card:focus-visible, .lang button:focus-visible { outline: 2px solid var(--emerald); outline-offset: 3px; }
 
 /* preview-only placeholders (never shown on the live page) */
