@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#060807">
+  <meta name="color-scheme" content="dark">
+  <title>SILVER LAKE</title>
+  <meta name="description" content="SILVER LAKE — music, films and community in one place.">
+  <meta property="og:title" content="SILVER LAKE">
+  <meta property="og:description" content="Music, films and community in one place.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="lake" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="ko" aria-pressed="false">KO</button>
+    </nav>
+
+    <header class="hero fade">
+      <img class="mark" id="avatar" src="assets/mark.svg" alt="" width="72" height="72">
+      <h1 class="name" id="name">SILVER LAKE</h1>
+      <p class="artist" id="artist" hidden></p>
+      <p class="tagline" id="tagline"></p>
+    </header>
+
+    <section class="featured" id="featured" aria-label="Latest"></section>
+    <div id="sections"></div>
+
+    <p class="empty" id="empty" hidden></p>
+
+    <footer class="foot fade" id="footer"></footer>
+  </main>
+
+  <noscript><p class="noscript">This page needs JavaScript to load its links.</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>

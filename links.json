@@ -1,0 +1,78 @@
+{
+  "version": "1.1.0",
+  "updated": "2026-12-02T19:06:13",
+  "profile": {
+    "name": "SILVER LAKE",
+    "artist": "silvrki",
+    "avatar": "assets/mark.svg",
+    "tagline": {
+      "en": "wide spaces, cold light, slow sound",
+      "ko": "넓은 공간, 차가운 빛, 느린 소리"
+    }
+  },
+  "featured": [
+    {
+      "id": "latest-track",
+      "type": "music",
+      "order": 1,
+      "kicker": {
+        "en": "Latest release",
+        "ko": "최신 음원"
+      },
+      "title": "glass",
+      "subtitle": {
+        "en": "silvrki · ambient EP · 5 tracks",
+        "ko": "silvrki · 앰비언트 EP · 5곡"
+      },
+      "image": "",
+      "url": "https://soundcloud.com/silverlake-548844773/sets/glass"
+    }
+  ],
+  "sections": [
+    {
+      "id": "listen",
+      "order": 1,
+      "title": {
+        "en": "Listen",
+        "ko": "음악"
+      },
+      "links": [
+        {
+          "id": "soundcloud",
+          "order": 1,
+          "icon": "wave",
+          "label": "SoundCloud",
+          "url": "https://soundcloud.com/silverlake-548844773"
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "order": 2,
+      "title": {
+        "en": "Watch",
+        "ko": "영상"
+      },
+      "links": [
+        {
+          "id": "instagram",
+          "order": 1,
+          "icon": "frame",
+          "label": "Instagram",
+          "url": "https://www.instagram.com/silvrki/"
+        },
+        {
+          "id": "tiktok",
+          "order": 2,
+          "icon": "play",
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@silvrki"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "en": "© SILVER LAKE · music by silvrki",
+    "ko": "© SILVER LAKE · 음악 silvrki"
+  }
+}
