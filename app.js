@@ -78,7 +78,7 @@
       var img = safeUrl(f.image) || (f.image && !/^[a-z]+:/i.test(f.image) ? f.image : "");
       var el = document.createElement("div");
       el.innerHTML =
-        '<a class="card' + (pending ? " pending" : "") + '" data-id="' + esc(f.id || "") + '" data-type="' + esc(f.type || "") + '" ' + linkAttrs(f) +
+        '<a class="card' + (pending ? " pending" : "") + '" data-type="' + esc(f.type || "") + '" ' + linkAttrs(f) +
         ' aria-label="' + esc(t(f.kicker) + ": " + f.title) + '">' +
         (img ? '<img class="art" src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : '<div class="art gen"></div>') +
         '<span class="play">' + (f.type === "video" ? PLAY : WAVE) + "</span>" +
@@ -105,7 +105,7 @@
         var pending = !safeUrl(l.url);
         var wrap = document.createElement("div");
         wrap.innerHTML =
-          '<a class="btn' + (pending ? " pending" : "") + '" data-id="' + esc(l.id || "") + '" ' + linkAttrs(l) + ">" +
+          '<a class="btn' + (pending ? " pending" : "") + '" ' + linkAttrs(l) + ">" +
           '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
           (ICONS[l.icon] || ICONS.link) + "</svg>" +
           '<span class="label">' + esc(t(l.label)) + (pending ? "<small>" + esc(UI[lang].pending) + "</small>" : "") + "</span>" +
@@ -118,47 +118,8 @@
     });
   }
 
-  var HEX = /^#[0-9a-fA-F]{6}$/;
-  function applyTheme(th, site) {
-    th = th || {};
-    var root = document.documentElement.style;
-    if (HEX.test(th.bg || "")) { root.setProperty("--bg", th.bg); }
-    if (HEX.test(th.text || "")) { root.setProperty("--silver", th.text); }
-    if (HEX.test(th.accent || "")) {
-      root.setProperty("--emerald", th.accent);
-      root.setProperty("--em-rgb", [1, 3, 5].map(function (i) { return parseInt(th.accent.substr(i, 2), 16); }).join(", "));
-    }
-    var img = th.bgImage ? (safeUrl(th.bgImage) || (/^assets\/[\w./-]+$/.test(th.bgImage) && th.bgImage.indexOf("..") < 0 ? th.bgImage : "")) : "";
-    document.body.classList.toggle("has-bg-image", !!img);
-    if (img) document.body.style.setProperty("--bg-image", 'url("' + img.replace(/["\\]/g, "") + '")');
-    else document.body.style.removeProperty("--bg-image");
-    document.body.classList.toggle("no-glow", th.glow === false);
-    if (site && site.title) document.title = site.title;
-  }
-
-  // 선택 기능: 방문자·클릭 통계 (GoatCounter). 코드가 비어 있으면 외부 요청 0건.
-  // 외부 스크립트를 불러오지 않고 이미지 요청 하나만 보냄 · 쿠키 없음 · 관리자 미리보기에서는 집계 안 함
-  var counted = false;
-  function gcCode() {
-    var c = data && data.analytics && data.analytics.goatcounter;
-    return (!PREVIEW && params.get("admin") !== "1" && /^[a-z0-9][a-z0-9-]{1,40}$/.test(c || "")) ? c : "";
-  }
-  function count(path, title, isEvent) {
-    var c = gcCode();
-    if (!c) return;
-    var q = "p=" + encodeURIComponent(path) + "&t=" + encodeURIComponent(title || "") + (isEvent ? "&e=true" : "") +
-            "&r=" + encodeURIComponent(document.referrer || "") + "&s=" + screen.width + "&rnd=" + Math.random().toString(36).slice(2);
-    var img = new Image(); img.referrerPolicy = "strict-origin-when-cross-origin";
-    img.src = "https://" + c + ".goatcounter.com/count?" + q;
-  }
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a[data-id][href]");
-    if (a) count("click-" + a.dataset.id, a.textContent.trim().slice(0, 60), true);
-  });
-
   function render() {
     idx = 1;
-    applyTheme(data.theme, data.site);
     document.documentElement.lang = lang;
     var p = data.profile || {};
     document.getElementById("name").textContent = p.name || "SILVER LAKE";
@@ -189,7 +150,6 @@
     document.querySelectorAll(".lang button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     });
-    if (!counted) { counted = true; count(location.pathname, document.title, false); }
   }
 
   function setLang(l) {
